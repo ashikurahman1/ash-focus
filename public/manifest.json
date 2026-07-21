@@ -1,0 +1,17 @@
+{
+  "name": "AshFocus - Aesthetic Pomodoro Timer",
+  "short_name": "AshFocus",
+  "description": "Free Aesthetic Pomodoro Timer with Lofi Background Music, AI Soundscapes, 3D Pets, and World Boss Raids.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#f59e0b",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

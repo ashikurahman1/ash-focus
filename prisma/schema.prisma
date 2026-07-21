@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String         @id @default(cuid())
+  name                String?
+  email               String?        @unique
+  image               String?
+  ipAddress           String?
+  lastLoginIp         String?
+  country             String?
+  level               Int            @default(1)
+  xp                  Int            @default(0)
+  coins               Int            @default(50)
+  petEnergy           Int            @default(80)
+  petType             String         @default("shiba")
+  unlockedThemes      String[]       @default(["cyberpunk-rain", "pixel-cafe", "space-nebula", "forest-cabin"])
+  completedSessions   Int            @default(0)
+  focusedMinutesToday Int            @default(0)
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  sessions            FocusSession[]
+  quests              UserQuest[]
+  inventory           UserInventory[]
+}
+
+model FocusSession {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task        String?
+  duration    Int      @default(25)
+  ipAddress   String?
+  completedAt DateTime @default(now())
+}
+
+model UserQuest {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questId     String
+  progress    Int      @default(0)
+  goal        Int      @default(1)
+  claimed     Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+}
+
+model UserInventory {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  itemType  String   // "theme" | "toy" | "pet" | "audio"
+  itemId    String
+  equipped  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
